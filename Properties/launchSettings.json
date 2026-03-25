@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "HospitalManagementSytem": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
