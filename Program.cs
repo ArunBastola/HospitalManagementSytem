@@ -22,7 +22,17 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 builder.Services.AddEndpointsApiExplorer();
 
 Console.WriteLine(builder.Configuration.GetConnectionString("DefaultConnection"));
+
 //builder.Services.AddSwaggerGen();  
+
+// 👉 It allows your API to be called from other apps, like your Flutter app.
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAll",
+        policy => policy.AllowAnyOrigin()
+                        .AllowAnyHeader()
+                        .AllowAnyMethod());
+});
 
 //👉 Converts configuration into a running app  
 var app = builder.Build();
@@ -30,8 +40,10 @@ var app = builder.Build();
 //app.UseSwagger();  
 //app.UseSwaggerUI();  
 
+app.UseCors("AllowAll");
 //Connects your controllers to routes(Without this:❌ API won’t respond)  
 app.MapControllers();
+
 
 //Starts your API at:http://localhost:5000  
 app.Run();
