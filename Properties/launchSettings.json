@@ -1,10 +1,27 @@
+//{
+//  "profiles": {
+//    "HospitalManagementSytem": {
+//      "commandName": "Project"
+//    },
+//    "Container (Dockerfile)": {
+//      "commandName": "Docker"
+//    }
+//  }
+//}
+
 {
-  "profiles": {
-    "HospitalManagementSytem": {
-      "commandName": "Project"
-    },
-    "Container (Dockerfile)": {
-      "commandName": "Docker"
+    "profiles": {
+        "HospitalManagementSytem": {
+            "commandName": "Project",
+            "dotnetRunMessages": true,
+            "launchBrowser": true,
+            "applicationUrl": "http://localhost:7000",
+            "environmentVariables": {
+                "ASPNETCORE_ENVIRONMENT": "Development"
+            }
+        },
+        "Container (Dockerfile)": {
+            "commandName": "Docker"
+        }
     }
-  }
 }
